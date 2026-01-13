@@ -63,7 +63,7 @@ class PaymentController extends GetxController {
   }
 
   void onError(dynamic response) {
-    print(response); //will help to understand what the error was
+    print(response); //will help me understand what the error was
     Get.snackbar("Payment failed", "Your payment was not Successfull");
   }
 }
