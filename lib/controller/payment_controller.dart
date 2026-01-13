@@ -1,11 +1,16 @@
 import 'dart:io';
 
 import 'package:get/get.dart';
+import 'package:paymentintg/screens/payment_status_screen.dart';
 import 'package:weipl_checkout_flutter/weipl_checkout_flutter.dart';
 
 class PaymentController extends GetxController {
   late WeiplCheckoutFlutter instance1;
   String deviceId = '';
+  RxBool sucessStatus = false.obs;
+  RxBool loadingStatus = true.obs;
+  RxString message = ''.obs;
+  RxString submessage = ''.obs;
 
   @override
   void onInit() {
@@ -20,6 +25,11 @@ class PaymentController extends GetxController {
   }
 
   void paymentStarting() {
+    loadingStatus.value = true;
+    message.value = '';
+    submessage.value = '';
+
+    Get.to(() => PaymentStatusScreen());
     var reqJson = {
       "features": {
         "enableAbortResponse": true,
@@ -59,10 +69,20 @@ class PaymentController extends GetxController {
   }
 
   void onSuccess(dynamic response) {
+    loadingStatus.value = false;
+    sucessStatus.value = true;
+    message.value = "Payment Successfull";
+    submessage.value =
+        'Your transaction has been completed successfully.A recepit has been sent to your email';
     Get.snackbar("Payment Successfull", "Your payment was  Successfull");
   }
 
   void onError(dynamic response) {
+    loadingStatus.value = false;
+    sucessStatus.value = false;
+    message.value = "Payment Failed";
+    submessage.value =
+        'Something went wrong with your transaction. Please check your payment details and try again.';
     print(response); //will help me understand what the error was
     Get.snackbar("Payment failed", "Your payment was not Successfull");
   }
